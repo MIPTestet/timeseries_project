@@ -21,8 +21,6 @@ def sample(seed):
 
 
 def order_for(length):
-    if length <= 0 or ANOMALOUS % length:
-        raise ValueError("Длина сбоя должна делить число аномальных точек")
     events = ANOMALOUS // length
     normal = np.arange(NORMAL).reshape(events, -1)
     fault = np.arange(NORMAL, NORMAL + ANOMALOUS).reshape(events, length)

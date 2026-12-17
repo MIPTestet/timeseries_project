@@ -29,10 +29,11 @@ class TestMetrics(unittest.TestCase):
         self.assertEqual(intervals(y), [])
         self.assertEqual(f1(y, y), 0.0)
 
-    def test_invalid_k(self):
-        y = np.ones(1, dtype=bool)
-        with self.assertRaises(ValueError):
-            adjust(y, y, 101)
+    def test_first_alarm_per_event(self):
+        y = np.tile(np.r_[np.ones(10, bool), False], 3)
+        alarm = np.zeros_like(y)
+        alarm[[9, 14, 16, 21]] = True
+        self.assertEqual(detection_delays(intervals(y), alarm), [9, 3])
 
     def test_pairing(self):
         _, y, alarms = sample(0)

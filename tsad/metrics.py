@@ -20,8 +20,6 @@ def intervals(y):
 
 
 def adjust(y, alarm, k=0):
-    if not 0 <= k <= 100:
-        raise ValueError("K должен быть от 0 до 100")
     result = alarm.copy()
     for start, end in intervals(y):
         hits = np.count_nonzero(alarm[start:end])
